@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Source icon for the desktop shell template.
+
+  Design language:
+    - rounded square plate matching the macOS / Windows app icon mask
+      (radius H 22% of side, fully covered by the platform squircle mask)
+    - top-left ’ bottom-right blue gradient that mirrors the brand colors
+      defined in src/index.css (`--color-blue-500` ’ `--color-blue-600`)
+    - centered white "play" triangle as a generic shell / launcher
+      glyph (no product-specific markers)
+    - small orange accent dot at the bottom-right, echoing the topbar
+      `+` quick action so the visual identity stays consistent
+
+  This SVG is the single source of truth. `scripts/generate-icons.mjs`
+  rasterizes it to every PNG / icns / ico size the bundler expects.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a84ff"/>
+      <stop offset="100%" stop-color="#0060df"/>
+    </linearGradient>
+    <linearGradient id="triangle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeefe"/>
+    </linearGradient>
+    <clipPath id="plateClip">
+      <rect x="0" y="0" width="256" height="256" rx="56" ry="56"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#plateClip)">
+    <rect x="0" y="0" width="256" height="256" fill="url(#plate)"/>
+
+    <!-- subtle inner highlight -->
+    <rect x="0" y="0" width="256" height="128" fill="#ffffff" fill-opacity="0.08"/>
+
+    <!-- centered "launcher" triangle, optically balanced -->
+    <path
+      d="M 96 76 L 188 128 L 96 180 Z"
+      fill="url(#triangle)"
+      stroke="#ffffff"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+
+    <!-- orange accent dot (echoes the topbar `+` button) -->
+    <circle cx="196" cy="196" r="20" fill="#f59e0b"/>
+    <circle cx="196" cy="196" r="20" fill="url(#plate)" fill-opacity="0.0"/>
+    <circle cx="191" cy="191" r="6" fill="#ffffff" fill-opacity="0.55"/>
+  </g>
+</svg>
