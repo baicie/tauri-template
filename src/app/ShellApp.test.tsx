@@ -18,6 +18,9 @@ vi.mock('@tauri-apps/api/window', () => ({
     minimize: vi.fn(),
     toggleMaximize: vi.fn(),
     close: vi.fn(),
+    setDecorations: vi.fn(),
+    isMaximized: vi.fn().mockResolvedValue(false),
+    onResized: vi.fn().mockResolvedValue(() => undefined),
   }),
 }));
 
@@ -73,6 +76,9 @@ describe('ShellApp', () => {
     ).toBeInTheDocument();
     expect(await screen.findAllByText(APP_BRAND.displayName)).not.toHaveLength(0);
     expect(await screen.findByText('0.1.0')).toBeInTheDocument();
+    expect(screen.getByText('Ready')).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Primary navigation' }))
+      .toBeInTheDocument();
   });
 
   it('navigates to settings', async () => {
@@ -131,5 +137,28 @@ describe('ShellApp', () => {
       expect(localStorage.getItem(`${APP_BRAND.packageName}.theme`)).toBe('dark');
       expect(document.documentElement.dataset.theme).toBe('dark');
     });
+  });
+
+  it('jumps home from the brand button regardless of the current route', async () => {
+    const user = userEvent.setup();
+
+    renderShellApp();
+
+    await user.click(
+      await screen.findByRole('button', { name: 'Settings' }),
+    );
+
+    expect(
+      screen.getByRole('heading', { name: 'Settings' }),
+    ).toBeInTheDocument();
+
+    const brandButton = screen.getByRole('button', {
+      name: APP_BRAND.windowTitle,
+    });
+    await user.click(brandButton);
+
+    expect(
+      await screen.findByRole('heading', { name: 'Dashboard' }),
+    ).toBeInTheDocument();
   });
 });

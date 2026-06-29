@@ -236,14 +236,29 @@ export function updateTauriConfig(tauriConfig, config) {
   if (next.app.windows.length === 0) {
     next.app.windows.push({
       title: config.productName,
-      width: 1100,
-      height: 720,
+      width: 1000,
+      height: 650,
+      minWidth: 900,
+      minHeight: 600,
     })
   } else {
-    next.app.windows[0] = {
-      ...next.app.windows[0],
-      title: config.productName,
-    }
+    // The shell template ships the main window with `title: ""` and
+    // `titleBarStyle: "Overlay"` so the renderer can paint its own
+    // brand row on macOS. In that case the shell owns the title and
+    // the template should not overwrite it back to `productName` on
+    // every sync.
+    const [mainWindow, ...rest] = next.app.windows
+    const shellOwnedTitle =
+      mainWindow?.titleBarStyle === 'Overlay' &&
+      mainWindow?.title === ''
+
+    next.app.windows = [
+      {
+        ...mainWindow,
+        ...(shellOwnedTitle ? {} : { title: config.productName }),
+      },
+      ...rest,
+    ]
   }
 
   next.plugins = next.plugins ?? {}
