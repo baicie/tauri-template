@@ -1,5 +1,5 @@
-import type { PropsWithChildren } from 'react';
-import { Card, CardContent } from '../ui/card';
+import type { PropsWithChildren } from "react";
+import { Card, CardContent } from "../ui/card";
 
 interface SectionProps extends PropsWithChildren {
   title?: string;

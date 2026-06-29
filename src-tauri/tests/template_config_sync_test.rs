@@ -28,14 +28,10 @@ fn package_json_should_match_rust_brand() {
 #[test]
 fn tauri_config_should_match_rust_brand() {
     let tauri_config_path = repo_root().join("src-tauri/tauri.conf.json");
-    let tauri_config =
-        fs::read_to_string(tauri_config_path).expect("read tauri.conf.json");
+    let tauri_config = fs::read_to_string(tauri_config_path).expect("read tauri.conf.json");
 
     assert!(
-        tauri_config.contains(&format!(
-            "\"productName\": \"{}\"",
-            APP_BRAND.product_name
-        )),
+        tauri_config.contains(&format!("\"productName\": \"{}\"", APP_BRAND.product_name)),
         "tauri productName should match APP_BRAND.product_name"
     );
 

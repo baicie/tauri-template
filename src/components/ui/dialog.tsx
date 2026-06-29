@@ -1,19 +1,19 @@
-import * as React from 'react';
-import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { cn } from './cn';
+import * as React from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { cn } from "./cn";
 
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
 const DialogPortal = DialogPrimitive.Portal;
 const DialogClose = DialogPrimitive.Close;
 
-type DialogZIndex = 'base' | 'nested' | 'alert' | 'top';
+type DialogZIndex = "base" | "nested" | "alert" | "top";
 
 const zIndexClassMap: Record<DialogZIndex, string> = {
-  base: 'z-40',
-  nested: 'z-50',
-  alert: 'z-[60]',
-  top: 'z-[110]',
+  base: "z-40",
+  nested: "z-50",
+  alert: "z-[60]",
+  top: "z-[110]",
 };
 
 const DialogOverlay = React.forwardRef<
@@ -21,12 +21,12 @@ const DialogOverlay = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> & {
     zIndex?: DialogZIndex;
   }
->(({ className, zIndex = 'base', ...props }, ref) => {
+>(({ className, zIndex = "base", ...props }, ref) => {
   return (
     <DialogPrimitive.Overlay
       ref={ref}
       className={cn(
-        'fixed inset-0 bg-black/50 backdrop-blur-sm',
+        "fixed inset-0 bg-black/50 backdrop-blur-sm",
         zIndexClassMap[zIndex],
         className,
       )}
@@ -40,7 +40,7 @@ const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
     zIndex?: DialogZIndex;
-    variant?: 'default' | 'fullscreen';
+    variant?: "default" | "fullscreen";
     overlayClassName?: string;
     closeOnInteractOutside?: boolean;
   }
@@ -49,8 +49,8 @@ const DialogContent = React.forwardRef<
     {
       className,
       children,
-      zIndex = 'base',
-      variant = 'default',
+      zIndex = "base",
+      variant = "default",
       overlayClassName,
       closeOnInteractOutside = false,
       ...props
@@ -58,9 +58,9 @@ const DialogContent = React.forwardRef<
     ref,
   ) => {
     const variantClass =
-      variant === 'fullscreen'
-        ? 'fixed inset-0 flex h-screen w-screen flex-col bg-background p-0 text-foreground shadow-none sm:rounded-none'
-        : 'fixed left-1/2 top-1/2 flex max-h-[90vh] w-full max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col border border-border-default bg-background text-foreground shadow-lg sm:rounded-lg';
+      variant === "fullscreen"
+        ? "fixed inset-0 flex h-screen w-screen flex-col bg-background p-0 text-foreground shadow-none sm:rounded-none"
+        : "fixed left-1/2 top-1/2 flex max-h-[90vh] w-full max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col border border-border-default bg-background text-foreground shadow-lg sm:rounded-lg";
 
     return (
       <DialogPortal>
@@ -89,13 +89,13 @@ const DialogHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex shrink-0 flex-col space-y-1.5 border-b border-border-default bg-muted/20 px-6 py-5 text-center sm:text-left',
+      "flex shrink-0 flex-col space-y-1.5 border-b border-border-default bg-muted/20 px-6 py-5 text-center sm:text-left",
       className,
     )}
     {...props}
   />
 );
-DialogHeader.displayName = 'DialogHeader';
+DialogHeader.displayName = "DialogHeader";
 
 const DialogFooter = ({
   className,
@@ -103,13 +103,13 @@ const DialogFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex shrink-0 flex-col-reverse gap-2 border-t border-border-default bg-muted/20 px-6 py-5 sm:flex-row sm:items-center sm:justify-end',
+      "flex shrink-0 flex-col-reverse gap-2 border-t border-border-default bg-muted/20 px-6 py-5 sm:flex-row sm:items-center sm:justify-end",
       className,
     )}
     {...props}
   />
 );
-DialogFooter.displayName = 'DialogFooter';
+DialogFooter.displayName = "DialogFooter";
 
 const DialogTitle = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
@@ -118,7 +118,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      'text-lg font-semibold leading-tight tracking-tight',
+      "text-lg font-semibold leading-tight tracking-tight",
       className,
     )}
     {...props}
@@ -132,7 +132,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn('text-sm text-muted-foreground', className)}
+    className={cn("text-sm text-muted-foreground", className)}
     {...props}
   />
 ));

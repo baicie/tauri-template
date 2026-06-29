@@ -1,13 +1,13 @@
-import { useId } from 'react';
-import { Label } from '../ui/label';
+import { useId } from "react";
+import { Label } from "../ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '../ui/select';
-import type { ThemeMode } from '../../lib/settings/settings';
+} from "../ui/select";
+import type { ThemeMode } from "../../lib/settings/settings";
 
 interface ThemeSelectProps {
   value: ThemeMode;
@@ -15,9 +15,9 @@ interface ThemeSelectProps {
 }
 
 const THEME_OPTIONS: Array<{ value: ThemeMode; label: string }> = [
-  { value: 'system', label: 'System' },
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
+  { value: "system", label: "System" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
 ];
 
 /**

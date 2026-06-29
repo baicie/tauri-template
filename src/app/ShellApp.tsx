@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
-import { AppLayout } from './layout/AppLayout';
-import { routes, type RouteId } from './routes';
-import { useShellSettings } from '../lib/settings/useShellSettings';
+import { useMemo, useState } from "react";
+import { AppLayout } from "./layout/AppLayout";
+import { routes, type RouteId } from "./routes";
+import { useShellSettings } from "../lib/settings/useShellSettings";
 
 export function ShellApp() {
-  const [activeRoute, setActiveRoute] = useState<RouteId>('dashboard');
+  const [activeRoute, setActiveRoute] = useState<RouteId>("dashboard");
   const shellSettings = useShellSettings();
 
   const activeRouteConfig = useMemo(

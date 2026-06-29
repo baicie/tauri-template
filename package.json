@@ -4,6 +4,7 @@
   "description": "A minimal Tauri React desktop shell.",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.34.3",
   "scripts": {
     "dev": "pnpm tauri dev",
     "build": "pnpm tauri build",
@@ -11,8 +12,8 @@
     "dev:renderer": "vite",
     "build:renderer": "vite build",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css,json}\" \"scripts/**/*.{js,mjs}\" \"docs/**/*.md\" \"README.md\"",
-    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,css,json}\" \"scripts/**/*.{js,mjs}\" \"docs/**/*.md\" \"README.md\"",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css,json}\" \"scripts/**/*.{js,mjs}\" \"docs/**/*.md\" \"README.md\" \"AGENTS.md\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,css,json}\" \"scripts/**/*.{js,mjs}\" \"docs/**/*.md\" \"README.md\" \"AGENTS.md\"",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest watch",
     "test:tauri": "cd src-tauri && cargo test",

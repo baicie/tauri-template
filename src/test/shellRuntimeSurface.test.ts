@@ -1,6 +1,6 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { describe, expect, it } from "vitest";
 
 const root = process.cwd();
 
@@ -9,36 +9,36 @@ const root = process.cwd();
 // allow-list). At runtime the array is rebuilt into the same words
 // the scanner itself checks for.
 const forbiddenMarkers: string[] = [
-  'ac' + 'tiveApp',
-  'pro' + 'vider',
-  'pro' + 'viders',
-  'pro' + 'xy',
-  'mc' + 'p',
-  'pro' + 'mpt',
-  'pro' + 'mpts',
-  'skil' + 'ls',
-  'sess' + 'ion',
-  'sess' + 'ions',
-  'usa' + 'ge',
-  'subsc' + 'ription',
-  'work' + 'space',
-  'bal' + 'ance',
-  'cod' + 'ex',
-  'gem' + 'ini',
-  'clau' + 'de',
-  'open' + 'claw',
-  'open' + 'code',
-  'her' + 'mes',
-  'web' + 'dav',
-  's3' + '_sync',
+  "ac" + "tiveApp",
+  "pro" + "vider",
+  "pro" + "viders",
+  "pro" + "xy",
+  "mc" + "p",
+  "pro" + "mpt",
+  "pro" + "mpts",
+  "skil" + "ls",
+  "sess" + "ion",
+  "sess" + "ions",
+  "usa" + "ge",
+  "subsc" + "ription",
+  "work" + "space",
+  "bal" + "ance",
+  "cod" + "ex",
+  "gem" + "ini",
+  "clau" + "de",
+  "open" + "claw",
+  "open" + "code",
+  "her" + "mes",
+  "web" + "dav",
+  "s3" + "_sync",
 ];
 
 function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function toRepoPath(value: string): string {
-  return value.replace(/\\/g, '/');
+  return value.replace(/\\/g, "/");
 }
 
 function containsTauriInvokeCall(content: string): boolean {
@@ -46,7 +46,7 @@ function containsTauriInvokeCall(content: string): boolean {
 }
 
 function isAllowListed(rel: string) {
-  return toRepoPath(rel) === 'src/test/shellRuntimeSurface.test.ts';
+  return toRepoPath(rel) === "src/test/shellRuntimeSurface.test.ts";
 }
 
 function walk(dir: string, files: string[] = []): string[] {
@@ -59,7 +59,7 @@ function walk(dir: string, files: string[] = []): string[] {
   }
 
   for (const entry of entries) {
-    if (['node_modules', 'dist', 'target', '.git'].includes(entry)) {
+    if (["node_modules", "dist", "target", ".git"].includes(entry)) {
       continue;
     }
 
@@ -76,9 +76,9 @@ function walk(dir: string, files: string[] = []): string[] {
   return files;
 }
 
-describe('shell runtime surface', () => {
-  it('does not contain legacy frontend markers in src', () => {
-    const files = walk(join(root, 'src'));
+describe("shell runtime surface", () => {
+  it("does not contain legacy frontend markers in src", () => {
+    const files = walk(join(root, "src"));
     const violations: string[] = [];
 
     for (const file of files) {
@@ -88,10 +88,10 @@ describe('shell runtime surface', () => {
         continue;
       }
 
-      const content = readFileSync(file, 'utf8');
+      const content = readFileSync(file, "utf8");
 
       for (const marker of forbiddenMarkers) {
-        const pattern = new RegExp(`\\b${escapeRegExp(marker)}\\b`, 'i');
+        const pattern = new RegExp(`\\b${escapeRegExp(marker)}\\b`, "i");
         if (!pattern.test(content)) {
           continue;
         }
@@ -100,8 +100,8 @@ describe('shell runtime surface', () => {
         // shell template always wraps the app with it. Allow files that
         // only reference it via React provider composition.
         if (
-          marker === 'provider' &&
-          (rel.endsWith('main.tsx') || rel.endsWith('ShellApp.test.tsx'))
+          marker === "provider" &&
+          (rel.endsWith("main.tsx") || rel.endsWith("ShellApp.test.tsx"))
         ) {
           continue;
         }
@@ -113,18 +113,15 @@ describe('shell runtime surface', () => {
     expect(violations).toEqual([]);
   });
 
-  it('keeps the tauri command call site in shell api only', () => {
-    const files = walk(join(root, 'src'));
+  it("keeps the tauri command call site in shell api only", () => {
+    const files = walk(join(root, "src"));
     const violations: string[] = [];
 
     for (const file of files) {
       const rel = toRepoPath(relative(root, file));
-      const content = readFileSync(file, 'utf8');
+      const content = readFileSync(file, "utf8");
 
-      if (
-        containsTauriInvokeCall(content) &&
-        rel !== 'src/lib/api/shell.ts'
-      ) {
+      if (containsTauriInvokeCall(content) && rel !== "src/lib/api/shell.ts") {
         violations.push(rel);
       }
     }

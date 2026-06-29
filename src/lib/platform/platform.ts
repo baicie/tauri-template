@@ -3,46 +3,43 @@
 // webview reports the host desktop OS, which is enough to pick the
 // window chrome policy below.
 
-export type DesktopPlatform = 'macos' | 'windows' | 'linux' | 'unknown';
+export type DesktopPlatform = "macos" | "windows" | "linux" | "unknown";
 
 export function detectPlatform(): DesktopPlatform {
   try {
-    if (typeof navigator === 'undefined') {
-      return 'unknown';
+    if (typeof navigator === "undefined") {
+      return "unknown";
     }
 
-    const userAgent = navigator.userAgent ?? '';
-    const platform = (navigator.platform ?? '').toLowerCase();
+    const userAgent = navigator.userAgent ?? "";
+    const platform = (navigator.platform ?? "").toLowerCase();
 
-    if (/mac/i.test(userAgent) || platform.includes('mac')) {
-      return 'macos';
+    if (/mac/i.test(userAgent) || platform.includes("mac")) {
+      return "macos";
     }
 
     if (/windows|win32|win64/i.test(userAgent)) {
-      return 'windows';
+      return "windows";
     }
 
-    if (
-      /linux|x11/i.test(userAgent) &&
-      !/android/i.test(userAgent)
-    ) {
-      return 'linux';
+    if (/linux|x11/i.test(userAgent) && !/android/i.test(userAgent)) {
+      return "linux";
     }
 
-    return 'unknown';
+    return "unknown";
   } catch {
-    return 'unknown';
+    return "unknown";
   }
 }
 
 export function isMac(): boolean {
-  return detectPlatform() === 'macos';
+  return detectPlatform() === "macos";
 }
 
 export function isWindows(): boolean {
-  return detectPlatform() === 'windows';
+  return detectPlatform() === "windows";
 }
 
 export function isLinux(): boolean {
-  return detectPlatform() === 'linux';
+  return detectPlatform() === "linux";
 }

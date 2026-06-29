@@ -1,11 +1,11 @@
-import { useEffect, useMemo, type PropsWithChildren } from 'react';
-import type { RouteId, ShellRoute } from '../routes';
-import type { ShellSettings } from '../../lib/settings/settings';
-import { AppContent } from './AppContent';
-import { AppTopBar } from './AppTopBar';
-import { WindowDragBar } from '../../components/titlebar/WindowDragBar';
-import { setWindowDecorations } from '../../lib/platform/window';
-import { getWindowChromePolicy } from '../../lib/platform/windowChrome';
+import { useEffect, useMemo, type PropsWithChildren } from "react";
+import type { RouteId, ShellRoute } from "../routes";
+import type { ShellSettings } from "../../lib/settings/settings";
+import { AppContent } from "./AppContent";
+import { AppTopBar } from "./AppTopBar";
+import { WindowDragBar } from "../../components/titlebar/WindowDragBar";
+import { setWindowDecorations } from "../../lib/platform/window";
+import { getWindowChromePolicy } from "../../lib/platform/windowChrome";
 
 interface AppLayoutProps extends PropsWithChildren {
   routes: ShellRoute[];
@@ -21,7 +21,7 @@ interface AppLayoutProps extends PropsWithChildren {
  * the auto-generated `ShellSettings` interface to change.
  */
 interface ShellSettingsWithChrome {
-  theme: ShellSettings['theme'];
+  theme: ShellSettings["theme"];
   startMinimized?: boolean;
   windowChrome?: {
     linuxCustomControls?: boolean;

@@ -1,13 +1,13 @@
-import { APP_BRAND } from '../../lib/brand/brand';
-import type { RouteId, ShellRoute } from '../routes';
-import { WindowControls } from '../../components/titlebar/WindowControls';
-import { Badge, Button } from '../../components/ui';
+import { APP_BRAND } from "../../lib/brand/brand";
+import type { RouteId, ShellRoute } from "../routes";
+import { WindowControls } from "../../components/titlebar/WindowControls";
+import { Badge, Button } from "../../components/ui";
 import {
   getDragRegionAttrs,
   getDragRegionStyle,
   getNoDragStyle,
   type WindowChromePolicy,
-} from '../../lib/platform/windowChrome';
+} from "../../lib/platform/windowChrome";
 
 interface AppTopBarProps {
   routes: ShellRoute[];
@@ -35,14 +35,16 @@ function getRouteLabel(route: ShellRoute): string {
     name?: string;
   };
 
-  return candidate.label ?? candidate.title ?? candidate.name ?? String(route.id);
+  return (
+    candidate.label ?? candidate.title ?? candidate.name ?? String(route.id)
+  );
 }
 
 export function AppTopBar(props: AppTopBarProps) {
   const activeRoute = props.routes.find(
     (route) => route.id === props.activeRoute,
   );
-  const activeRouteLabel = activeRoute ? getRouteLabel(activeRoute) : '';
+  const activeRouteLabel = activeRoute ? getRouteLabel(activeRoute) : "";
 
   return (
     <header
@@ -64,7 +66,7 @@ export function AppTopBar(props: AppTopBarProps) {
             className="h-auto truncate px-0 text-xl font-semibold no-underline hover:no-underline"
             onClick={() => {
               const dashboard = props.routes.find(
-                (route) => String(route.id) === 'dashboard',
+                (route) => String(route.id) === "dashboard",
               );
 
               if (dashboard) {
@@ -94,11 +96,11 @@ export function AppTopBar(props: AppTopBarProps) {
                   key={String(route.id)}
                   type="button"
                   className={[
-                    'truncate rounded-xl px-4 py-2 text-sm font-medium transition-colors',
+                    "truncate rounded-xl px-4 py-2 text-sm font-medium transition-colors",
                     active
-                      ? 'bg-background text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:bg-background/60 hover:text-foreground',
-                  ].join(' ')}
+                      ? "bg-background text-foreground shadow-sm"
+                      : "text-muted-foreground hover:bg-background/60 hover:text-foreground",
+                  ].join(" ")}
                   onClick={() => props.onRouteChange(route.id)}
                 >
                   {getRouteLabel(route)}

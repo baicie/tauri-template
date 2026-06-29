@@ -64,8 +64,8 @@ pub fn save_settings_to_path(path: &Path, settings: &ShellSettings) -> Result<()
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use super::super::brand::APP_BRAND;
+    use super::*;
     use tempfile::tempdir;
 
     #[test]

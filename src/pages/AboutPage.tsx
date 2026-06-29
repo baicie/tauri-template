@@ -1,12 +1,12 @@
-import { useQuery } from '@tanstack/react-query';
-import { Page } from '../components/layout/Page';
-import { Section } from '../components/layout/Section';
-import { Button } from '../components/ui/button';
-import { shellApi } from '../lib/api/shell';
-import { queryKeys } from '../lib/query/queryKeys';
-import { APP_BRAND } from '../lib/brand/brand';
-import { openExternal } from '../lib/platform/external';
-import type { ShellPageProps } from '../app/routes';
+import { useQuery } from "@tanstack/react-query";
+import { Page } from "../components/layout/Page";
+import { Section } from "../components/layout/Section";
+import { Button } from "../components/ui/button";
+import { shellApi } from "../lib/api/shell";
+import { queryKeys } from "../lib/query/queryKeys";
+import { APP_BRAND } from "../lib/brand/brand";
+import { openExternal } from "../lib/platform/external";
+import type { ShellPageProps } from "../app/routes";
 
 export function AboutPage(_props: ShellPageProps) {
   const appInfoQuery = useQuery({
@@ -24,11 +24,9 @@ export function AboutPage(_props: ShellPageProps) {
             <dt className="text-muted-foreground">Name</dt>
             <dd>{appInfoQuery.data?.name ?? APP_BRAND.displayName}</dd>
             <dt className="text-muted-foreground">Version</dt>
-            <dd>{appInfoQuery.data?.version ?? '0.0.0'}</dd>
+            <dd>{appInfoQuery.data?.version ?? "0.0.0"}</dd>
             <dt className="text-muted-foreground">Identifier</dt>
-            <dd>
-              {appInfoQuery.data?.identifier ?? APP_BRAND.identifier}
-            </dd>
+            <dd>{appInfoQuery.data?.identifier ?? APP_BRAND.identifier}</dd>
           </dl>
         )}
 

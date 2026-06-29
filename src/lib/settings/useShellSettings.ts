@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { shellApi } from '../api/shell';
-import { queryKeys } from '../query/queryKeys';
-import { applyTheme, writeStoredTheme } from './theme';
-import { defaultShellSettings, type ShellSettings } from './settings';
+import { useEffect } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { shellApi } from "../api/shell";
+import { queryKeys } from "../query/queryKeys";
+import { applyTheme, writeStoredTheme } from "./theme";
+import { defaultShellSettings, type ShellSettings } from "./settings";
 
 export interface UseShellSettingsResult {
   settings: ShellSettings;

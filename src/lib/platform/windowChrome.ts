@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react';
-import { detectPlatform, type DesktopPlatform } from './platform';
+import type { CSSProperties } from "react";
+import { detectPlatform, type DesktopPlatform } from "./platform";
 
 export const APP_TOP_BAR_HEIGHT = 64;
 export const MAC_OVERLAY_DRAG_BAR_HEIGHT = 28;
@@ -39,7 +39,7 @@ export function getWindowChromePolicy(
   const platform = options.platform ?? detectPlatform();
   const headerHeight = APP_TOP_BAR_HEIGHT;
 
-  if (platform === 'macos') {
+  if (platform === "macos") {
     const dragBarHeight = MAC_OVERLAY_DRAG_BAR_HEIGHT;
 
     return {
@@ -53,11 +53,9 @@ export function getWindowChromePolicy(
     };
   }
 
-  if (platform === 'windows') {
+  if (platform === "windows") {
     const useCustomControls = options.windowsCustomControls ?? false;
-    const dragBarHeight = useCustomControls
-      ? CUSTOM_CHROME_DRAG_BAR_HEIGHT
-      : 0;
+    const dragBarHeight = useCustomControls ? CUSTOM_CHROME_DRAG_BAR_HEIGHT : 0;
 
     return {
       platform,
@@ -70,11 +68,9 @@ export function getWindowChromePolicy(
     };
   }
 
-  if (platform === 'linux') {
+  if (platform === "linux") {
     const useCustomControls = options.linuxCustomControls ?? false;
-    const dragBarHeight = useCustomControls
-      ? CUSTOM_CHROME_DRAG_BAR_HEIGHT
-      : 0;
+    const dragBarHeight = useCustomControls ? CUSTOM_CHROME_DRAG_BAR_HEIGHT : 0;
 
     return {
       platform,
@@ -104,7 +100,7 @@ export function getDragRegionAttrs(enabled: boolean): Record<string, unknown> {
   }
 
   return {
-    'data-tauri-drag-region': true,
+    "data-tauri-drag-region": true,
   };
 }
 
@@ -114,12 +110,12 @@ export function getDragRegionStyle(enabled: boolean): CSSProperties {
   }
 
   return {
-    WebkitAppRegion: 'drag',
+    WebkitAppRegion: "drag",
   } as CSSProperties;
 }
 
 export function getNoDragStyle(): CSSProperties {
   return {
-    WebkitAppRegion: 'no-drag',
+    WebkitAppRegion: "no-drag",
   } as CSSProperties;
 }

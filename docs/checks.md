@@ -21,11 +21,14 @@ It includes:
 4. frontend legacy file check
 5. template dependency check
 6. docs check
-7. TypeScript check
-8. frontend unit tests
-9. renderer build
-10. cargo check
-11. cargo test
+7. icon sync check
+8. TypeScript check
+9. frontend unit tests
+10. renderer build
+11. Rust formatting
+12. Rust clippy
+13. cargo check
+14. cargo test
 ```
 
 ### Frontend only
@@ -67,7 +70,10 @@ shell boundary check
 frontend legacy check
 template dependency check
 docs check
+icon sync check
 renderer build
+Rust formatting
+Rust clippy
 Rust tests
 ```
 
@@ -205,6 +211,24 @@ pnpm check:docs
 ```
 
 Ensures required docs exist and contain required sections.
+
+## Icon sync check
+
+```bash
+pnpm icons:check
+```
+
+Ensures generated icon assets match:
+
+```txt
+scripts/assets/source-icon.svg
+```
+
+If it fails, run:
+
+```bash
+pnpm icons:generate
+```
 
 ## Rust tests
 

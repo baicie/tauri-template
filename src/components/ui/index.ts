@@ -1,13 +1,13 @@
-export { cn } from './cn';
+export { cn } from "./cn";
 
-export { Button, buttonVariants } from './button';
-export type { ButtonProps } from './button';
+export { Button, buttonVariants } from "./button";
+export type { ButtonProps } from "./button";
 
-export { Input } from './input';
-export type { InputProps } from './input';
+export { Input } from "./input";
+export type { InputProps } from "./input";
 
-export { Textarea } from './textarea';
-export type { TextareaProps } from './textarea';
+export { Textarea } from "./textarea";
+export type { TextareaProps } from "./textarea";
 
 export {
   Card,
@@ -16,14 +16,14 @@ export {
   CardTitle,
   CardDescription,
   CardContent,
-} from './card';
+} from "./card";
 
-export { Badge, badgeVariants } from './badge';
-export type { BadgeProps } from './badge';
+export { Badge, badgeVariants } from "./badge";
+export type { BadgeProps } from "./badge";
 
-export { Switch } from './switch';
+export { Switch } from "./switch";
 
-export { Label } from './label';
+export { Label } from "./label";
 
 export {
   Select,
@@ -34,7 +34,7 @@ export {
   SelectLabel,
   SelectItem,
   SelectSeparator,
-} from './select';
+} from "./select";
 
 export {
   Dialog,
@@ -45,4 +45,4 @@ export {
   DialogTitle,
   DialogDescription,
   DialogClose,
-} from './dialog';
+} from "./dialog";

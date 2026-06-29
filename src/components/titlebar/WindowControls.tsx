@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import {
   closeWindow,
   isWindowMaximized,
   minimizeWindow,
   onWindowResized,
   toggleMaximizeWindow,
-} from '../../lib/platform/window';
-import { getNoDragStyle } from '../../lib/platform/windowChrome';
+} from "../../lib/platform/window";
+import { getNoDragStyle } from "../../lib/platform/windowChrome";
 
 /**
  * Custom window controls. Only mounted when the active chrome policy
@@ -57,14 +57,14 @@ export function WindowControls() {
       <button
         type="button"
         className="flex h-8 w-8 items-center justify-center rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
-        aria-label={maximized ? 'Restore window' : 'Maximize window'}
-        title={maximized ? 'Restore' : 'Maximize'}
+        aria-label={maximized ? "Restore window" : "Maximize window"}
+        title={maximized ? "Restore" : "Maximize"}
         onClick={async () => {
           await toggleMaximizeWindow();
           setMaximized(await isWindowMaximized());
         }}
       >
-        {maximized ? '▣' : '□'}
+        {maximized ? "▣" : "□"}
       </button>
 
       <button

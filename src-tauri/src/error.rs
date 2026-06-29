@@ -72,7 +72,8 @@ mod tests {
 
     #[test]
     fn json_error_should_convert_to_shell_error() {
-        let json: serde_json::Error = serde_json::from_str::<serde_json::Value>("not json").unwrap_err();
+        let json: serde_json::Error =
+            serde_json::from_str::<serde_json::Value>("not json").unwrap_err();
         let shell: ShellError = json.into();
         assert!(matches!(shell, ShellError::Json(_)));
     }

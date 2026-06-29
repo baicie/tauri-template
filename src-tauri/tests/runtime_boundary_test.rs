@@ -8,12 +8,8 @@ fn manifest_dir() -> PathBuf {
 
 fn read_source(relative: &str) -> String {
     let path = manifest_dir().join(relative);
-    fs::read_to_string(&path).unwrap_or_else(|error| {
-        panic!(
-            "failed to read {}: {error}",
-            path.display()
-        )
-    })
+    fs::read_to_string(&path)
+        .unwrap_or_else(|error| panic!("failed to read {}: {error}", path.display()))
 }
 
 fn extract_generate_handler_commands(source: &str) -> Vec<String> {
@@ -148,7 +144,10 @@ fn commands_mod_should_only_expose_shell_commands() {
     let source = read_source("src/commands/mod.rs").to_lowercase();
 
     for required in ["pub mod app;", "pub mod settings;", "pub mod shell;"] {
-        assert!(source.contains(required), "missing command module: {required}");
+        assert!(
+            source.contains(required),
+            "missing command module: {required}"
+        );
     }
 
     for forbidden in [

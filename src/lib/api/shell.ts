@@ -1,5 +1,5 @@
-import { invoke } from '@tauri-apps/api/core';
-import type { ShellSettings } from '../settings/settings';
+import { invoke } from "@tauri-apps/api/core";
+import type { ShellSettings } from "../settings/settings";
 
 export interface AppInfo {
   name: string;
@@ -10,22 +10,22 @@ export interface AppInfo {
 
 export const shellApi = {
   getAppInfo(): Promise<AppInfo> {
-    return invoke<AppInfo>('get_app_info');
+    return invoke<AppInfo>("get_app_info");
   },
 
   openExternal(url: string): Promise<void> {
-    return invoke<void>('open_external', { url });
+    return invoke<void>("open_external", { url });
   },
 
   getSettings(): Promise<ShellSettings> {
-    return invoke<ShellSettings>('get_settings');
+    return invoke<ShellSettings>("get_settings");
   },
 
   saveSettings(settings: ShellSettings): Promise<ShellSettings> {
-    return invoke<ShellSettings>('save_settings', { settings });
+    return invoke<ShellSettings>("save_settings", { settings });
   },
 
   updateTrayMenu(): Promise<void> {
-    return invoke<void>('update_tray_menu');
+    return invoke<void>("update_tray_menu");
   },
 };

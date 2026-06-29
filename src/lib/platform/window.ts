@@ -1,4 +1,4 @@
-import { getCurrentWindow } from '@tauri-apps/api/window';
+import { getCurrentWindow } from "@tauri-apps/api/window";
 
 async function safeRun(action: () => Promise<void>): Promise<void> {
   try {
@@ -8,10 +8,7 @@ async function safeRun(action: () => Promise<void>): Promise<void> {
   }
 }
 
-async function safeGet<T>(
-  action: () => Promise<T>,
-  fallback: T,
-): Promise<T> {
+async function safeGet<T>(action: () => Promise<T>, fallback: T): Promise<T> {
   try {
     return await action();
   } catch {

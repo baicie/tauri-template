@@ -31,10 +31,7 @@ fn strip_inline_comment(line: &str) -> String {
 }
 
 fn normalize_dependency_name(name: &str) -> String {
-    name.trim()
-        .trim_matches('"')
-        .trim_matches('\'')
-        .to_string()
+    name.trim().trim_matches('"').trim_matches('\'').to_string()
 }
 
 fn parse_package_value(line: &str) -> Option<String> {

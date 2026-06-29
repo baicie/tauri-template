@@ -125,15 +125,16 @@ Example:
 
 ```ts
 export default {
-  appName: 'Acme Desk',
-  packageName: 'acme-desk',
-  productName: 'Acme Desk',
-  identifier: 'com.acme.desk',
-  description: 'Acme desktop application.',
-  repositoryUrl: 'https://github.com/acme/acme-desk',
-  deepLinkScheme: 'acme-desk',
-  updaterEndpoint: 'https://github.com/acme/acme-desk/releases/latest/download/latest.json',
-}
+  appName: "Acme Desk",
+  packageName: "acme-desk",
+  productName: "Acme Desk",
+  identifier: "com.acme.desk",
+  description: "Acme desktop application.",
+  repositoryUrl: "https://github.com/acme/acme-desk",
+  deepLinkScheme: "acme-desk",
+  updaterEndpoint:
+    "https://github.com/acme/acme-desk/releases/latest/download/latest.json",
+};
 ```
 
 Then run:
@@ -218,31 +219,31 @@ Example:
 
 ```tsx
 // src/pages/LogsPage.tsx
-import { Page } from '../components/layout/Page'
-import type { ShellPageProps } from '../app/routes'
+import { Page } from "../components/layout/Page";
+import type { ShellPageProps } from "../app/routes";
 
 export function LogsPage(_props: ShellPageProps) {
   return (
     <Page title="Logs" description="View local application logs.">
       <div>Logs page</div>
     </Page>
-  )
+  );
 }
 ```
 
 ```tsx
 // src/app/routes.tsx
-import { LogsPage } from '../pages/LogsPage'
+import { LogsPage } from "../pages/LogsPage";
 
 export const routes = [
   // existing routes
   {
-    id: 'logs',
-    label: 'Logs',
-    title: 'Logs',
+    id: "logs",
+    label: "Logs",
+    title: "Logs",
     component: LogsPage,
   },
-]
+];
 ```
 
 ## Add a Setting
@@ -395,16 +396,17 @@ docs/checks.md          - check commands and CI rules
 MIT
 
 <!-- TEMPLATE_IDENTITY_START -->
+
 ## Template Identity
 
-| Field | Value |
-| --- | --- |
-| App Name | Desktop Shell |
-| Package Name | desktop-shell |
-| Product Name | Desktop Shell |
-| Identifier | com.example.desktop-shell |
-| Repository | https://github.com/example/desktop-shell |
-| Deep Link Scheme | desktop-shell |
+| Field            | Value                                                                         |
+| ---------------- | ----------------------------------------------------------------------------- |
+| App Name         | Desktop Shell                                                                 |
+| Package Name     | desktop-shell                                                                 |
+| Product Name     | Desktop Shell                                                                 |
+| Identifier       | com.example.desktop-shell                                                     |
+| Repository       | https://github.com/example/desktop-shell                                      |
+| Deep Link Scheme | desktop-shell                                                                 |
 | Updater Endpoint | https://github.com/example/desktop-shell/releases/latest/download/latest.json |
 
 To change the application identity, edit `template.config.ts` and run:
@@ -412,4 +414,5 @@ To change the application identity, edit `template.config.ts` and run:
 ```bash
 pnpm sync:template
 ```
+
 <!-- TEMPLATE_IDENTITY_END -->

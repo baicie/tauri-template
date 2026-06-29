@@ -30,15 +30,16 @@ Example:
 
 ```ts
 export default {
-  appName: 'Acme Desk',
-  packageName: 'acme-desk',
-  productName: 'Acme Desk',
-  identifier: 'com.acme.desk',
-  description: 'Acme desktop application.',
-  repositoryUrl: 'https://github.com/acme/acme-desk',
-  deepLinkScheme: 'acme-desk',
-  updaterEndpoint: 'https://github.com/acme/acme-desk/releases/latest/download/latest.json',
-}
+  appName: "Acme Desk",
+  packageName: "acme-desk",
+  productName: "Acme Desk",
+  identifier: "com.acme.desk",
+  description: "Acme desktop application.",
+  repositoryUrl: "https://github.com/acme/acme-desk",
+  deepLinkScheme: "acme-desk",
+  updaterEndpoint:
+    "https://github.com/acme/acme-desk/releases/latest/download/latest.json",
+};
 ```
 
 Then run:
@@ -59,9 +60,9 @@ Create a page:
 
 ```tsx
 // src/pages/LogsPage.tsx
-import { Page } from '../components/layout/Page'
-import { Section } from '../components/layout/Section'
-import type { ShellPageProps } from '../app/routes'
+import { Page } from "../components/layout/Page";
+import { Section } from "../components/layout/Section";
+import type { ShellPageProps } from "../app/routes";
 
 export function LogsPage(_props: ShellPageProps) {
   return (
@@ -70,7 +71,7 @@ export function LogsPage(_props: ShellPageProps) {
         <p>Logs will be displayed here.</p>
       </Section>
     </Page>
-  )
+  );
 }
 ```
 
@@ -78,51 +79,53 @@ Register it:
 
 ```tsx
 // src/app/routes.tsx
-import { LogsPage } from '../pages/LogsPage'
+import { LogsPage } from "../pages/LogsPage";
 
-export type RouteId = 'dashboard' | 'settings' | 'about' | 'logs'
+export type RouteId = "dashboard" | "settings" | "about" | "logs";
 
 export const routes = [
   {
-    id: 'dashboard',
-    label: 'Dashboard',
-    title: 'Dashboard',
+    id: "dashboard",
+    label: "Dashboard",
+    title: "Dashboard",
     component: DashboardPage,
   },
   {
-    id: 'settings',
-    label: 'Settings',
-    title: 'Settings',
+    id: "settings",
+    label: "Settings",
+    title: "Settings",
     component: SettingsPage,
   },
   {
-    id: 'about',
-    label: 'About',
-    title: 'About',
+    id: "about",
+    label: "About",
+    title: "About",
     component: AboutPage,
   },
   {
-    id: 'logs',
-    label: 'Logs',
-    title: 'Logs',
+    id: "logs",
+    label: "Logs",
+    title: "Logs",
     component: LogsPage,
   },
-]
+];
 ```
 
 Add a test:
 
 ```tsx
 // src/app/ShellApp.test.tsx
-it('navigates to logs', async () => {
-  const user = userEvent.setup()
+it("navigates to logs", async () => {
+  const user = userEvent.setup();
 
-  renderApp()
+  renderApp();
 
-  await user.click(screen.getByRole('button', { name: 'Logs' }))
+  await user.click(screen.getByRole("button", { name: "Logs" }));
 
-  expect(await screen.findByRole('heading', { name: 'Logs' })).toBeInTheDocument()
-})
+  expect(
+    await screen.findByRole("heading", { name: "Logs" }),
+  ).toBeInTheDocument();
+});
 ```
 
 Run:
@@ -138,16 +141,16 @@ Frontend model:
 ```ts
 // src/lib/settings/settings.ts
 export interface ShellSettings {
-  theme: ThemeMode
-  startMinimized: boolean
-  enableLogs: boolean
+  theme: ThemeMode;
+  startMinimized: boolean;
+  enableLogs: boolean;
 }
 
 export const defaultShellSettings: ShellSettings = {
-  theme: 'system',
+  theme: "system",
   startMinimized: false,
   enableLogs: false,
-}
+};
 ```
 
 Rust model:
@@ -287,15 +290,15 @@ Add frontend API:
 ```ts
 // src/lib/api/shell.ts
 export interface SystemInfo {
-  os: string
+  os: string;
 }
 
 export const shellApi = {
   // existing methods
   getSystemInfo(): Promise<SystemInfo> {
-    return invoke<SystemInfo>('get_system_info')
+    return invoke<SystemInfo>("get_system_info");
   },
-}
+};
 ```
 
 Run:

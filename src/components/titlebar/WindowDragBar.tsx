@@ -2,7 +2,7 @@ import {
   getDragRegionAttrs,
   getDragRegionStyle,
   type WindowChromePolicy,
-} from '../../lib/platform/windowChrome';
+} from "../../lib/platform/windowChrome";
 
 interface WindowDragBarProps {
   chrome: WindowChromePolicy;

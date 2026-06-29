@@ -1,4 +1,4 @@
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from "react";
 
 interface PageProps extends PropsWithChildren {
   title: string;
@@ -11,7 +11,9 @@ export function Page(props: PageProps) {
       <section>
         <h1 className="text-2xl font-semibold">{props.title}</h1>
         {props.description ? (
-          <p className="mt-2 text-sm text-muted-foreground">{props.description}</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {props.description}
+          </p>
         ) : null}
       </section>
       {props.children}

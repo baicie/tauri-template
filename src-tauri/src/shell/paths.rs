@@ -62,7 +62,8 @@ mod tests {
 
     #[test]
     fn should_build_settings_path() {
-        let path = settings_path_from_dir(Path::new(&format!("/tmp/{}", APP_BRAND.config_dir_name)));
+        let path =
+            settings_path_from_dir(Path::new(&format!("/tmp/{}", APP_BRAND.config_dir_name)));
         assert!(path.ends_with(APP_BRAND.settings_file_name));
     }
 

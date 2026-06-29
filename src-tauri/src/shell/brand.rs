@@ -27,7 +27,8 @@ pub const APP_BRAND: AppBrand = AppBrand {
     identifier: "com.example.desktop-shell",
     repository_url: "https://github.com/example/desktop-shell",
     deep_link_scheme: "desktop-shell",
-    updater_endpoint: "https://github.com/example/desktop-shell/releases/latest/download/latest.json",
+    updater_endpoint:
+        "https://github.com/example/desktop-shell/releases/latest/download/latest.json",
     config_dir_name: "desktop-shell",
     settings_file_name: "shell-settings.json",
     database_file_name: "desktop-shell.db",
