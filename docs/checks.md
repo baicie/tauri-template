@@ -1,0 +1,279 @@
+# Checks
+
+This document explains all checks used by Desktop Shell Template.
+
+## Template total check
+
+Run:
+
+```bash
+pnpm check:template
+```
+
+This is the final gate for the template.
+
+It includes:
+
+```txt
+1. template config sync check
+2. brand check
+3. shell boundary check
+4. frontend legacy file check
+5. template dependency check
+6. docs check
+7. TypeScript check
+8. frontend unit tests
+9. renderer build
+10. cargo check
+11. cargo test
+```
+
+### Frontend only
+
+```bash
+pnpm check:template:frontend
+```
+
+### Rust only
+
+```bash
+pnpm check:template:rust
+```
+
+### List check steps
+
+```bash
+node scripts/check-template.mjs --list
+```
+
+## Full checks
+
+Run:
+
+```bash
+pnpm check:all
+```
+
+`check:all` is kept as an alias of `pnpm check:template`.
+
+It should run:
+
+```txt
+frontend typecheck
+frontend unit tests
+template config check
+brand check
+shell boundary check
+frontend legacy check
+template dependency check
+docs check
+renderer build
+Rust tests
+```
+
+## Frontend typecheck
+
+```bash
+pnpm typecheck
+```
+
+Validates TypeScript.
+
+## Frontend unit tests
+
+```bash
+pnpm test:unit
+```
+
+Runs Vitest.
+
+## Template config check
+
+```bash
+pnpm check:template-config
+```
+
+Ensures generated identity files match:
+
+```txt
+template.config.ts
+```
+
+If it fails, run:
+
+```bash
+pnpm sync:template
+```
+
+## Brand check
+
+```bash
+pnpm check:brand
+```
+
+Ensures:
+
+```txt
+1. old brand markers do not exist
+2. template identity is not hardcoded in business code
+3. generated brand files are the only identity source
+```
+
+## Shell boundary check
+
+```bash
+pnpm check:shell-boundary
+```
+
+Ensures frontend shell does not contain legacy concepts such as:
+
+```txt
+provider
+proxy
+mcp
+prompt
+usage
+subscription
+workspace
+codex
+gemini
+claude
+```
+
+It also ensures:
+
+```txt
+invoke only appears in src/lib/api/shell.ts
+```
+
+## Frontend legacy file check
+
+```bash
+pnpm check:frontend-legacy
+```
+
+Ensures old frontend directories and files are removed:
+
+```txt
+src/hooks
+src/i18n
+src/features
+src/views
+src/store
+src/types
+old src/lib/api files
+```
+
+## Template dependency check
+
+```bash
+pnpm check:template-deps
+```
+
+Ensures minimal template dependencies.
+
+Forbidden frontend dependencies include:
+
+```txt
+@codemirror/*
+@dnd-kit/*
+recharts
+i18next
+react-i18next
+flexsearch
+framer-motion
+cmdk
+```
+
+Forbidden Rust direct dependencies include:
+
+```txt
+reqwest
+axum
+hyper
+rusqlite
+rquickjs
+zip
+brotli
+zstd
+```
+
+## Docs check
+
+```bash
+pnpm check:docs
+```
+
+Ensures required docs exist and contain required sections.
+
+## Rust tests
+
+```bash
+pnpm test:tauri
+```
+
+Equivalent to:
+
+```bash
+cd src-tauri && cargo test
+```
+
+## Manual smoke test
+
+Run:
+
+```bash
+pnpm dev
+```
+
+Check:
+
+```txt
+1. app starts
+2. Dashboard opens by default
+3. Settings page opens
+4. About page opens
+5. theme setting can be saved
+6. external link can be opened
+7. window controls do not crash
+```
+
+## CI
+
+CI should run:
+
+```bash
+pnpm check:template:frontend
+pnpm check:template:rust
+```
+
+Local full verification should still use `pnpm check:template`.
+CI may split frontend and Rust into two jobs to reduce wall-clock time.
+
+## When a check fails
+
+### Template config drift
+
+Run:
+
+```bash
+pnpm sync:template
+```
+
+### Brand hardcoding
+
+Use:
+
+```txt
+src/lib/brand/brand.ts
+```
+
+instead of string literals.
+
+### Shell boundary violation
+
+Remove product-specific concepts from the template.
+
+### Dependency violation
+
+Remove the dependency or move the feature to an optional extension.
