@@ -65,7 +65,8 @@ export const requiredDocs = [
     path: "docs/checks.md",
     requiredSections: [
       "# Checks",
-      "## Full checks",
+      "## App checks",
+      "## Template checks",
       "## Frontend typecheck",
       "## Frontend unit tests",
       "## Template config check",

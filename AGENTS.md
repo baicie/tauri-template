@@ -56,15 +56,21 @@ added later. See `docs/agents/domain.md`.
 
 ## Validation
 
-Use the same gate locally and in CI:
+Use the app gate locally and in the default CI:
 
 ```bash
 pnpm check:all
 ```
 
+`check:all` must stay suitable for apps created from this template. Do not add
+template-maintenance checks to it if they would block product-specific code,
+dependencies, or documentation.
+
 Useful narrower checks:
 
 ```bash
+pnpm check:app:frontend
+pnpm check:app:rust
 pnpm check:template:frontend
 pnpm check:template:rust
 pnpm icons:check
@@ -75,3 +81,5 @@ pnpm test:tauri
 
 Before changing CI, make sure the command exists in `package.json` and can run
 locally.
+
+Use `pnpm check:template` only when maintaining this template repository itself.

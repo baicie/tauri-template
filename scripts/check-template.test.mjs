@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  frontendAppSteps,
   frontendTemplateSteps,
+  rustAppSteps,
   rustTemplateSteps,
   formatCommand,
   getTemplateSteps,
@@ -13,6 +15,9 @@ describe("check-template", () => {
     expect(parseArgs(["--frontend-only"])).toEqual({
       frontendOnly: true,
       rustOnly: false,
+      app: false,
+      appFrontendOnly: false,
+      appRustOnly: false,
       skipRust: false,
       list: false,
     });
@@ -22,6 +27,9 @@ describe("check-template", () => {
     expect(parseArgs(["--rust-only"])).toEqual({
       frontendOnly: false,
       rustOnly: true,
+      app: false,
+      appFrontendOnly: false,
+      appRustOnly: false,
       skipRust: false,
       list: false,
     });
@@ -31,8 +39,31 @@ describe("check-template", () => {
     expect(parseArgs(["--skip-rust"])).toEqual({
       frontendOnly: false,
       rustOnly: false,
+      app: false,
+      appFrontendOnly: false,
+      appRustOnly: false,
       skipRust: true,
       list: false,
+    });
+  });
+
+  it("parses app flags", () => {
+    expect(parseArgs(["--app"])).toEqual({
+      frontendOnly: false,
+      rustOnly: false,
+      app: true,
+      appFrontendOnly: false,
+      appRustOnly: false,
+      skipRust: false,
+      list: false,
+    });
+
+    expect(parseArgs(["--app-frontend-only"])).toMatchObject({
+      appFrontendOnly: true,
+    });
+
+    expect(parseArgs(["--app-rust-only"])).toMatchObject({
+      appRustOnly: true,
     });
   });
 
@@ -40,6 +71,9 @@ describe("check-template", () => {
     expect(parseArgs(["--list"])).toEqual({
       frontendOnly: false,
       rustOnly: false,
+      app: false,
+      appFrontendOnly: false,
+      appRustOnly: false,
       skipRust: false,
       list: true,
     });
@@ -47,8 +81,19 @@ describe("check-template", () => {
 
   it("rejects conflicting mode flags", () => {
     expect(validateOptions(parseArgs(["--frontend-only", "--rust-only"]))).toBe(
-      "Use only one of --frontend-only, --rust-only, or --skip-rust.",
+      "Use only one of --frontend-only, --rust-only, --app, --app-frontend-only, --app-rust-only, or --skip-rust.",
     );
+  });
+
+  it("returns app steps for app modes", () => {
+    expect(getTemplateSteps({ appFrontendOnly: true })).toEqual(
+      frontendAppSteps,
+    );
+    expect(getTemplateSteps({ appRustOnly: true })).toEqual(rustAppSteps);
+    expect(getTemplateSteps({ app: true })).toEqual([
+      ...frontendAppSteps,
+      ...rustAppSteps,
+    ]);
   });
 
   it("returns frontend steps for frontend only mode", () => {
@@ -104,6 +149,27 @@ describe("check-template", () => {
       "Rust clippy",
       "Cargo check",
       "Cargo tests",
+    ]);
+  });
+
+  it("keeps expected app frontend step order", () => {
+    expect(frontendAppSteps.map((step) => step.name)).toEqual([
+      "Formatting",
+      "Template config sync",
+      "Icons",
+      "TypeScript",
+      "Unit tests",
+      "Renderer build",
+    ]);
+  });
+
+  it("keeps expected app rust step order", () => {
+    expect(rustAppSteps.map((step) => step.name)).toEqual([
+      "Renderer dist placeholder",
+      "Rust formatting",
+      "Rust clippy",
+      "Cargo check",
+      "Cargo lib tests",
     ]);
   });
 });

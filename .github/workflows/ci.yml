@@ -44,11 +44,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Check formatting
-        run: pnpm format:check
-
-      - name: Frontend template checks
-        run: pnpm check:template:frontend
+      - name: Frontend app checks
+        run: pnpm check:app:frontend
 
   backend:
     name: Backend Checks
@@ -95,5 +92,5 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Rust template checks
-        run: pnpm check:template:rust
+      - name: Rust app checks
+        run: pnpm check:app:rust

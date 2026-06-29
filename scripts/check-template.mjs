@@ -89,10 +89,81 @@ export const rustTemplateSteps = [
   },
 ];
 
+export const frontendAppSteps = [
+  {
+    name: "Formatting",
+    command: "pnpm",
+    args: ["format:check"],
+  },
+  {
+    name: "Template config sync",
+    command: "pnpm",
+    args: ["check:template-config"],
+  },
+  {
+    name: "Icons",
+    command: "pnpm",
+    args: ["icons:check"],
+  },
+  {
+    name: "TypeScript",
+    command: "pnpm",
+    args: ["typecheck"],
+  },
+  {
+    name: "Unit tests",
+    command: "pnpm",
+    args: ["test:unit"],
+  },
+  {
+    name: "Renderer build",
+    command: "pnpm",
+    args: ["build:renderer"],
+  },
+];
+
+export const rustAppSteps = [
+  {
+    name: "Renderer dist placeholder",
+    command: "node",
+    args: ["scripts/check-template-helpers.mjs", "ensure-dist"],
+  },
+  {
+    name: "Rust formatting",
+    command: "cargo",
+    args: ["fmt", "--check", "--manifest-path", "src-tauri/Cargo.toml"],
+  },
+  {
+    name: "Rust clippy",
+    command: "cargo",
+    args: [
+      "clippy",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--",
+      "-D",
+      "warnings",
+    ],
+  },
+  {
+    name: "Cargo check",
+    command: "pnpm",
+    args: ["check:tauri"],
+  },
+  {
+    name: "Cargo lib tests",
+    command: "cargo",
+    args: ["test", "--manifest-path", "src-tauri/Cargo.toml", "--lib"],
+  },
+];
+
 export function parseArgs(argv) {
   return {
     frontendOnly: argv.includes("--frontend-only"),
     rustOnly: argv.includes("--rust-only"),
+    app: argv.includes("--app"),
+    appFrontendOnly: argv.includes("--app-frontend-only"),
+    appRustOnly: argv.includes("--app-rust-only"),
     skipRust: argv.includes("--skip-rust"),
     list: argv.includes("--list"),
   };
@@ -102,17 +173,32 @@ export function validateOptions(options) {
   const modeCount = [
     options.frontendOnly,
     options.rustOnly,
+    options.app,
+    options.appFrontendOnly,
+    options.appRustOnly,
     options.skipRust,
   ].filter(Boolean).length;
 
   if (modeCount > 1) {
-    return "Use only one of --frontend-only, --rust-only, or --skip-rust.";
+    return "Use only one of --frontend-only, --rust-only, --app, --app-frontend-only, --app-rust-only, or --skip-rust.";
   }
 
   return undefined;
 }
 
 export function getTemplateSteps(options = {}) {
+  if (options.appFrontendOnly) {
+    return frontendAppSteps;
+  }
+
+  if (options.appRustOnly) {
+    return rustAppSteps;
+  }
+
+  if (options.app) {
+    return [...frontendAppSteps, ...rustAppSteps];
+  }
+
   if (options.frontendOnly) {
     return frontendTemplateSteps;
   }

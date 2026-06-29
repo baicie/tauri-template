@@ -66,7 +66,7 @@ describe("check-docs", () => {
       "docs/architecture.md is missing section: ## Overview",
     );
     expect(violations).toContain(
-      "docs/checks.md is missing section: ## Full checks",
+      "docs/checks.md is missing section: ## App checks",
     );
   });
 

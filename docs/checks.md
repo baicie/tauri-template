@@ -2,15 +2,60 @@
 
 This document explains all checks used by Desktop Shell Template.
 
-## Template total check
+## App checks
+
+These are the default checks for apps created from this template.
+
+Run:
+
+```bash
+pnpm check:all
+```
+
+`check:all` is an alias of `pnpm check:app`.
+
+It includes:
+
+```txt
+1. formatting
+2. template config sync check
+3. icon sync check
+4. TypeScript check
+5. frontend unit tests
+6. renderer build
+7. Rust formatting
+8. Rust clippy
+9. cargo check
+10. cargo library tests
+```
+
+It intentionally does not include template-maintenance checks such as docs
+shape, forbidden product dependencies, legacy frontend file guards, or
+product-neutral shell vocabulary guards. Those are useful for maintaining this
+template repository, but they should not block a product app created from the
+template.
+
+### Frontend only
+
+```bash
+pnpm check:app:frontend
+```
+
+### Rust only
+
+```bash
+pnpm check:app:rust
+```
+
+## Template checks
+
+These are strict checks for maintaining Desktop Shell Template itself.
 
 Run:
 
 ```bash
 pnpm check:template
 ```
-
-This is the final gate for the template.
 
 It includes:
 
@@ -47,34 +92,6 @@ pnpm check:template:rust
 
 ```bash
 node scripts/check-template.mjs --list
-```
-
-## Full checks
-
-Run:
-
-```bash
-pnpm check:all
-```
-
-`check:all` is kept as an alias of `pnpm check:template`.
-
-It should run:
-
-```txt
-frontend typecheck
-frontend unit tests
-template config check
-brand check
-shell boundary check
-frontend legacy check
-template dependency check
-docs check
-icon sync check
-renderer build
-Rust formatting
-Rust clippy
-Rust tests
 ```
 
 ## Frontend typecheck
@@ -267,12 +284,18 @@ Check:
 CI should run:
 
 ```bash
+pnpm check:app:frontend
+pnpm check:app:rust
+```
+
+Local full verification for apps should use `pnpm check:all`.
+
+This repository also has a separate template-maintenance workflow that runs:
+
+```bash
 pnpm check:template:frontend
 pnpm check:template:rust
 ```
-
-Local full verification should still use `pnpm check:template`.
-CI may split frontend and Rust into two jobs to reduce wall-clock time.
 
 ## When a check fails
 
