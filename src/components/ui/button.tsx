@@ -18,6 +18,7 @@ const buttonVariants = cva(
           'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200',
         ghost:
           'text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800',
+        success: 'bg-emerald-500 text-white hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-700',
         link: 'text-blue-500 underline-offset-4 hover:underline dark:text-blue-400',
       },
       size: {

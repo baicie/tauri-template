@@ -15,4 +15,25 @@ if (typeof window !== 'undefined') {
       dispatchEvent: vi.fn(),
     })),
   });
+
+  // Radix UI primitives (used by Select, Dialog, …) call the Pointer
+  // Events API in their interaction handlers. JSDOM does not implement
+  // those methods, which makes userEvent.click on a Radix Trigger throw
+  // `target.hasPointerCapture is not a function`. Polyfill the missing
+  // entry points with safe no-ops so the rest of the event flow runs.
+  if (!HTMLElement.prototype.hasPointerCapture) {
+    HTMLElement.prototype.hasPointerCapture = () => false;
+  }
+
+  if (!HTMLElement.prototype.setPointerCapture) {
+    HTMLElement.prototype.setPointerCapture = () => undefined;
+  }
+
+  if (!HTMLElement.prototype.releasePointerCapture) {
+    HTMLElement.prototype.releasePointerCapture = () => undefined;
+  }
+
+  if (!HTMLElement.prototype.scrollIntoView) {
+    HTMLElement.prototype.scrollIntoView = () => undefined;
+  }
 }

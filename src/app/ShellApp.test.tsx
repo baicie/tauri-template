@@ -122,7 +122,11 @@ describe('ShellApp', () => {
     renderShellApp();
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
-    await user.selectOptions(screen.getByLabelText('Theme'), 'dark');
+    // ThemeSelect renders a Radix Select combobox; switch through the
+    // popover instead of `selectOptions`, which only works on native
+    // <select> elements.
+    await user.click(screen.getByLabelText('Theme'));
+    await user.click(await screen.findByRole('option', { name: 'Dark' }));
     await user.click(screen.getByRole('button', { name: 'Save Settings' }));
 
     await waitFor(() => {

@@ -109,8 +109,12 @@
   }
 
   body {
+    margin: 0;
+    padding: 0;
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
   }
 }
 

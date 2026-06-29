@@ -1,6 +1,7 @@
 import { APP_BRAND } from '../../lib/brand/brand';
 import type { RouteId, ShellRoute } from '../routes';
 import { WindowControls } from '../../components/titlebar/WindowControls';
+import { Badge, Button } from '../../components/ui';
 import {
   getDragRegionAttrs,
   getDragRegionStyle,
@@ -58,9 +59,9 @@ export function AppTopBar(props: AppTopBarProps) {
           className="flex min-w-0 shrink-0 items-center gap-2"
           style={getNoDragStyle()}
         >
-          <button
-            type="button"
-            className="truncate text-xl font-semibold text-blue-500 transition-colors hover:text-blue-600"
+          <Button
+            variant="link"
+            className="h-auto truncate px-0 text-xl font-semibold no-underline hover:no-underline"
             onClick={() => {
               const dashboard = props.routes.find(
                 (route) => String(route.id) === 'dashboard',
@@ -72,11 +73,11 @@ export function AppTopBar(props: AppTopBarProps) {
             }}
           >
             {APP_BRAND.windowTitle}
-          </button>
+          </Button>
 
-          <span className="hidden rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-600 sm:inline-flex">
+          <Badge variant="success" className="hidden sm:inline-flex">
             Ready
-          </span>
+          </Badge>
         </div>
 
         <nav
@@ -115,38 +116,31 @@ export function AppTopBar(props: AppTopBarProps) {
             {activeRouteLabel}
           </span>
 
-          <button
-            type="button"
-            className="hidden rounded-xl bg-muted px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground sm:inline-flex"
-            title="Tunnel"
-          >
+          <Button variant="ghost" size="sm" title="Tunnel">
             Tunnel
-          </button>
+          </Button>
 
-          <button
-            type="button"
-            className="hidden rounded-xl bg-muted px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground sm:inline-flex"
-            title="Bridge"
-          >
+          <Button variant="success" size="sm" title="Bridge">
             Bridge
-          </button>
+          </Button>
 
-          <button
-            type="button"
-            className="hidden rounded-xl bg-muted px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground lg:inline-flex"
+          <Button
+            variant="ghost"
+            size="sm"
             title="Logs"
+            className="hidden lg:inline-flex"
           >
             Logs
-          </button>
+          </Button>
 
-          <button
-            type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 text-xl leading-none text-white shadow-lg shadow-orange-500/30 transition-colors hover:bg-orange-600"
+          <Button
+            size="icon"
+            className="ml-1 rounded-full bg-orange-500 text-white shadow-lg shadow-orange-500/30 hover:bg-orange-600 hover:text-white"
             title="Add"
             aria-label="Add"
           >
             +
-          </button>
+          </Button>
 
           {props.chrome.showCustomWindowControls && <WindowControls />}
         </div>
